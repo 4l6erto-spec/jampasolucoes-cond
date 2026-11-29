@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\OperationsController;
 use Illuminate\Support\Facades\Route;
@@ -12,6 +13,21 @@ Route::middleware('guest')->group(function (): void {
 Route::middleware('auth')->group(function (): void {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::get('/', [OperationsController::class, 'dashboard'])->name('dashboard');
+
+    Route::prefix('admin')->name('admin.')->group(function (): void {
+        Route::get('/unidades', [AdminController::class, 'units'])->name('units.index');
+        Route::get('/unidades/nova', [AdminController::class, 'createUnit'])->name('units.create');
+        Route::post('/unidades', [AdminController::class, 'storeUnit'])->name('units.store');
+        Route::get('/unidades/{unit}/editar', [AdminController::class, 'editUnit'])->name('units.edit');
+        Route::put('/unidades/{unit}', [AdminController::class, 'updateUnit'])->name('units.update');
+
+        Route::get('/usuarios', [AdminController::class, 'users'])->name('users.index');
+        Route::get('/usuarios/novo', [AdminController::class, 'createUser'])->name('users.create');
+        Route::post('/usuarios', [AdminController::class, 'storeUser'])->name('users.store');
+        Route::get('/usuarios/{user}/editar', [AdminController::class, 'editUser'])->name('users.edit');
+        Route::put('/usuarios/{user}', [AdminController::class, 'updateUser'])->name('users.update');
+    });
+
     Route::get('/visitantes', [OperationsController::class, 'visitors'])->name('visitors.index');
     Route::get('/visitantes/novo', [OperationsController::class, 'createVisitor'])->name('visitors.create');
     Route::post('/visitantes', [OperationsController::class, 'storeVisitor'])->name('visitors.store');
